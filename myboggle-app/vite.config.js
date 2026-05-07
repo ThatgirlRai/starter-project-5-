@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+
+  server: {
+    allowedHosts: [
+      "pilotcanvas-picassoclock-5173.codio.io"
+    ],
+
+    proxy: {
+      '/api': {
+        target: 'https://pilotcanvas-picassoclock-8000.codio.io',
+        changeOrigin: true,
+        secure: false
+      }
+    }
+  }
+})
